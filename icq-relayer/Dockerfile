@@ -1,4 +1,4 @@
-FROM golang:1.24.13-alpine3.23 as build
+FROM golang:1.26.4-alpine3.23 as build
 
 ARG VERSION
 ARG COMMIT

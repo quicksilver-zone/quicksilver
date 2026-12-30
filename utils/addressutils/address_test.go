@@ -373,7 +373,7 @@ func TestLengthPrefixRoundTrip(t *testing.T) {
 				require.Equal(t, testAddr, prefixed)
 			} else {
 				// Verify the length byte is correct
-				require.Equal(t, byte(length), prefixed[0])
+				require.Equal(t, length, int(prefixed[0]))
 				// Verify the rest of the bytes match the original
 				require.Equal(t, testAddr, prefixed[1:])
 				// Verify total length is correct
@@ -398,7 +398,7 @@ func TestLengthPrefixWithRealAddresses(t *testing.T) {
 			require.NoError(t, err)
 
 			// Verify length byte
-			require.Equal(t, byte(len(addrBytes)), prefixed[0])
+			require.Equal(t, len(addrBytes), int(prefixed[0]))
 			// Verify address bytes
 			require.Equal(t, addrBytes, prefixed[1:])
 			// Verify total length

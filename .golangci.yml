@@ -24,6 +24,11 @@ linters:
     revive:
       enable-all-rules: true
       rules:
+        # Preserve established Cosmos SDK package names and consensus-critical sorting.
+        - name: package-naming
+          disabled: true
+        - name: use-slices-sort
+          disabled: true
         - name: use-any
           disabled: true
         - name: if-return
