@@ -13,16 +13,3 @@ import (
 func (k *Keeper) BeginBlocker(ctx sdk.Context) {
 	defer telemetry.ModuleMeasureSince(types.ModuleName, time.Now(), telemetry.MetricKeyBeginBlocker)
 }
-
-func startInitialEpoch(epochInfo types.EpochInfo) types.EpochInfo {
-	epochInfo.EpochCountingStarted = true
-	epochInfo.CurrentEpoch = 1
-	epochInfo.CurrentEpochStartTime = epochInfo.StartTime
-	return epochInfo
-}
-
-func endEpoch(epochInfo types.EpochInfo) types.EpochInfo {
-	epochInfo.CurrentEpoch++
-	epochInfo.CurrentEpochStartTime = epochInfo.CurrentEpochStartTime.Add(epochInfo.Duration)
-	return epochInfo
-}

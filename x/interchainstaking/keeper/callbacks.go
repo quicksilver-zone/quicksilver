@@ -3,7 +3,6 @@ package keeper
 import (
 	"fmt"
 
-
 	sdk "github.com/cosmos/cosmos-sdk/types"
 
 	icqtypes "github.com/quicksilver-zone/quicksilver/x/interchainquery/types"

@@ -16,37 +16,6 @@ import (
 // corresponding rewards allocations. Each zone's response is dealt with
 // individually in a callback.
 func (k Keeper) AllocateValidatorSelectionRewards(ctx sdk.Context) {
-	
-}
-
-// getZoneScores returns an instance of zoneScore containing the calculated
-// zone validator scores.
-func (k Keeper) getZoneScores(
-	ctx sdk.Context,
-	zone icstypes.Zone,
-	delegatorRewards distrtypes.QueryDelegationTotalRewardsResponse,
-) (*types.ZoneScore, error) {
-	k.Logger(ctx).Info(
-		"performance rewards zone callback response",
-		"zone", zone.ChainId,
-		"rewards", delegatorRewards,
-	)
-
-	zs := types.ZoneScore{
-		ZoneID:           zone.ChainId,
-		TotalVotingPower: sdk.NewInt(0),
-		ValidatorScores:  make(map[string]*types.Validator),
-	}
-
-	if err := k.CalcDistributionScores(ctx, zone, &zs); err != nil {
-		return nil, err
-	}
-
-	if err := k.CalcOverallScores(ctx, zone, delegatorRewards, &zs); err != nil {
-		return nil, err
-	}
-
-	return &zs, nil
 }
 
 // CalcDistributionScores calculates the validator distribution scores for the

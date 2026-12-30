@@ -24,6 +24,7 @@ func TestTPSCounter(t *testing.T) {
 	tpc := newTPSCounter(wlog)
 	tpc.reportPeriod = 5 * time.Millisecond
 	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
 	go func() {
 		if err := tpc.start(ctx); err != nil {
 			panic(err)

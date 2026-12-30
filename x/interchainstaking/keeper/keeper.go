@@ -454,7 +454,6 @@ func (k *Keeper) GetDelegationsInProcess(ctx sdk.Context, chainID string) sdkmat
 // redemption rate
 
 func (k *Keeper) UpdateRedemptionRate(ctx sdk.Context, zone *types.Zone, epochRewards sdkmath.Int) {
-	return
 	// delegationsInProcess := k.GetDelegationsInProcess(ctx, zone.ChainId)
 	// ratio, isZero := k.GetRatio(ctx, zone, epochRewards.Add(delegationsInProcess))
 	// k.Logger(ctx).Info("Redemption Rate Update", "chain", zone.ChainId, "epochly_rewards", epochRewards, "last_rate", zone.LastRedemptionRate, "current_rate", zone.RedemptionRate, "new_rate", ratio, "supply", k.BankKeeper.GetSupply(ctx, zone.LocalDenom).Amount, "lv", k.GetDelegatedAmount(ctx, zone).Amount.Add(epochRewards).Add(delegationsInProcess))

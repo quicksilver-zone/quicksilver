@@ -86,7 +86,3 @@ func (k *Keeper) AllDelegatorIntentsAsPointer(ctx sdk.Context, zone *types.Zone,
 func (k *Keeper) UpdateDelegatorIntent(ctx sdk.Context, delegator sdk.AccAddress, zone *types.Zone, inAmount sdk.Coins, memoIntent types.ValidatorIntents) error {
 	return nil
 }
-
-func (k msgServer) validateValidatorIntents(ctx sdk.Context, zone types.Zone, intents []*types.ValidatorIntent) error {
-	return nil
-}

@@ -24,6 +24,9 @@ linters:
     revive:
       enable-all-rules: true
       rules:
+        # Retain existing explicit WaitGroup lifecycle; this is not a concurrency refactor.
+        - name: use-waitgroup-go
+          disabled: true
         - name: use-any
           disabled: true
         - name: if-return

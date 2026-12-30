@@ -183,7 +183,6 @@ func (k *Keeper) IterateDelegatorDelegations(ctx sdk.Context, chainID string, de
 	}
 }
 
-
 func (k *Keeper) GetDelegationMap(ctx sdk.Context, chainID string) (out map[string]sdkmath.Int, sum sdkmath.Int, locked map[string]bool, lockedSum sdkmath.Int) {
 	out = make(map[string]sdkmath.Int)
 	locked = make(map[string]bool)

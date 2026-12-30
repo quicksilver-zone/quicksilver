@@ -22,7 +22,8 @@ var _ types.MsgServer = msgServer{}
 // SubmitClaim is used to verify, by proof, that the given user address has a
 // claim against the given asset type for the given zone.
 func (k msgServer) SubmitClaim(goCtx context.Context, msg *types.MsgSubmitClaim) (*types.MsgSubmitClaimResponse, error) {
-	return nil, errors.New("unsupported action")}
+	return nil, errors.New("unsupported action")
+}
 
 // MsgGovRemoveProtocolData removes a protocoldata item.
 func (k msgServer) GovRemoveProtocolData(goCtx context.Context, msg *types.MsgGovRemoveProtocolData) (*types.MsgGovRemoveProtocolDataResponse, error) {

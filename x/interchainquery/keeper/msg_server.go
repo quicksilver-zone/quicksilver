@@ -2,6 +2,7 @@ package keeper
 
 import (
 	"context"
+
 	"github.com/quicksilver-zone/quicksilver/x/interchainquery/types"
 )
 
